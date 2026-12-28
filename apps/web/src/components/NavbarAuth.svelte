@@ -30,12 +30,24 @@
       });
 
       if (googleButtonContainer) {
-        (window as any).google.accounts.id.renderButton(googleButtonContainer, {
-          theme: 'outline',
-          size: 'medium',
-          text: 'signin_with',
-          shape: 'pill',
-        });
+        const isMobileViewport = typeof window !== 'undefined' && window.innerWidth <= 640;
+        (window as any).google.accounts.id.renderButton(
+          googleButtonContainer,
+          isMobileViewport
+            ? {
+                type: 'icon',
+                theme: 'outline',
+                size: 'medium',
+                shape: 'circle',
+              }
+            : {
+                type: 'standard',
+                theme: 'outline',
+                size: 'medium',
+                text: 'signin_with',
+                shape: 'pill',
+              }
+        );
       }
     } catch (err) {
       console.error('Google GIS Init error:', err);
@@ -102,9 +114,10 @@
       onclick={() => auth.loginAsDemo()}
       title="Masuk Instan sebagai Pembelajar Terverifikasi"
       class="fl-btn fl-btn-sm"
-      style="background: #0f766e; color: #ffffff; border: none; font-weight: 700;"
+      style="background: #0f766e; color: #ffffff; border: none; font-weight: 700; white-space: nowrap; flex-shrink: 0;"
     >
-      <span>Demo Pembelajar</span>
+      <span class="demo-label-full">Demo Pembelajar</span>
+      <span class="demo-label-short">Demo</span>
     </button>
     <!-- Guest Google Login Button -->
     <div bind:this={googleButtonContainer} style="display: flex; align-items: center; flex-shrink: 0;"></div>
@@ -112,10 +125,23 @@
 </div>
 
 <style>
+  .demo-label-short {
+    display: none;
+  }
+
   @media (max-width: 768px) {
     .desktop-user-info,
     .desktop-logout-button {
       display: none !important;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .demo-label-full {
+      display: none;
+    }
+    .demo-label-short {
+      display: inline;
     }
   }
 </style>

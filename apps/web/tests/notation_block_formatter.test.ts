@@ -2,6 +2,7 @@ import { describe, expect, it } from 'bun:test';
 import {
   detectNotationMode,
   parseCliNotationLines,
+  parseMathSymbolBadge,
   tokenizeCliCommand,
 } from '../src/lib/notationBlockFormatter';
 
@@ -31,5 +32,13 @@ git switch main && git pull --ff-only`;
     expect(tokens.some((t) => t.kind === 'cmd' && t.text === 'git')).toBe(true);
     expect(tokens.some((t) => t.kind === 'operator' && t.text === '&&')).toBe(true);
     expect(tokens.some((t) => t.kind === 'flag' && t.text === '--ff-only')).toBe(true);
+  });
+
+  it('formats single-subscript math symbols in latex mode without touching CLI/snake_case', () => {
+    expect(parseMathSymbolBadge('R_intra', 'latex')).toEqual({ base: 'R', sub: 'intra' });
+    expect(parseMathSymbolBadge('Π_Kirzner', 'latex')).toEqual({ base: 'Π', sub: 'Kirzner' });
+    expect(parseMathSymbolBadge('C_saya', 'latex')).toEqual({ base: 'C', sub: 'saya' });
+    expect(parseMathSymbolBadge('R_intra', 'cli')).toBeNull();
+    expect(parseMathSymbolBadge('multi_part_flag', 'latex')).toBeNull();
   });
 });

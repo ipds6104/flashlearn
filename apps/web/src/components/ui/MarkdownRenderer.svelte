@@ -1,14 +1,14 @@
 <script module lang="ts">
   import { Marked } from 'marked';
   import { markedAlert } from '../../lib/utils/markedAlert';
-  import markedKatex from 'marked-katex-extension';
+  import { markedKatexSafe } from '../../lib/utils/markedKatexSafe';
   import DOMPurify from 'dompurify';
   import hljs from 'highlight.js/lib/common';
 
   // Shared singleton parser across all MarkdownRenderer instances (avoids re-creating Marked+KaTeX per quiz option)
   const sharedParser = new Marked();
   sharedParser.use(markedAlert());
-  sharedParser.use(markedKatex({ throwOnError: false }));
+  sharedParser.use(markedKatexSafe({ throwOnError: false }));
   sharedParser.use({
     gfm: true,
     breaks: true,

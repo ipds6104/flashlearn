@@ -87,3 +87,16 @@ export function parseCliNotationLines(raw: string): ParsedNotationLine[] {
     return { kind: 'text', text: line };
   });
 }
+
+const MATH_SYMBOL_SUBSCRIPT_RE = /^([A-Za-zΑ-Ωα-ωΠΣΔλμσαβγρσθ]+)_([A-Za-z0-9 ]{1,24})$/;
+
+export function parseMathSymbolBadge(
+  symbol: string,
+  mode: NotationBlockMode
+): { base: string; sub: string } | null {
+  if (mode !== 'latex' || !symbol) return null;
+  const trimmed = symbol.trim();
+  const match = trimmed.match(MATH_SYMBOL_SUBSCRIPT_RE);
+  if (!match) return null;
+  return { base: match[1], sub: match[2].trim() };
+}

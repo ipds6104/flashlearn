@@ -4,6 +4,7 @@
   import {
     detectNotationMode,
     parseCliNotationLines,
+    parseMathSymbolBadge,
     type CodeTokenKind,
   } from '../../lib/notationBlockFormatter';
 
@@ -67,7 +68,7 @@
       </div>
 
       {#if blockMode === 'latex'}
-        <div style="padding: 16px 18px; background: #ffffff; color: #0f172a; font-size: 0.96rem; line-height: 1.65; overflow-x: auto;">
+        <div style="padding: clamp(12px, 3vw, 18px); background: #ffffff; color: #0f172a; font-size: 0.96rem; line-height: 1.65; overflow-x: auto;">
           <MarkdownRenderer content={notation.formulaOrCode} />
         </div>
       {:else if blockMode === 'cli'}
@@ -124,10 +125,11 @@
       </div>
       <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px;">
         {#each notation.termsDeconstruction as item}
+          {@const mathBadge = parseMathSymbolBadge(item.symbol, blockMode)}
           <div style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 12px 14px; display: flex; flex-direction: column; gap: 6px;">
             <div>
               <code style="display: inline-block; font-size: 0.82rem; font-weight: 800; color: var(--ws-accent-ink, #115e59); background: var(--ws-accent-soft, #f0fdfa); border: 1px solid var(--ws-accent-border, #99f6e4); padding: 3px 8px; border-radius: 6px; word-break: break-word;">
-                {item.symbol}
+                {#if mathBadge}{mathBadge.base}<sub style="font-size: 0.72em;">{mathBadge.sub}</sub>{:else}{item.symbol}{/if}
               </code>
             </div>
             <div style="font-size: 0.86rem; color: #334155; line-height: 1.55;">

@@ -46,21 +46,21 @@
     style="background: #ffffff; border-bottom: 1px solid #e2e8f0; position: sticky; top: 0; z-index: 9999; box-shadow: 0 1px 4px rgba(0,0,0,0.03); pointer-events: auto;"
   >
     <div
-      style="max-width: 1040px; margin: 0 auto; padding: 10px 16px; display: flex; justify-content: space-between; align-items: center;"
+      style="max-width: 1040px; margin: 0 auto; padding: clamp(8px, 2vw, 10px) clamp(10px, 3vw, 16px); display: flex; justify-content: space-between; align-items: center; gap: 8px;"
     >
       <!-- Brand Title -->
       <a
         href="#/"
         onclick={(e) => navigateTo('/', e)}
-        style="text-decoration: none; display: flex; align-items: center; gap: 9px; flex-shrink: 0;"
+        style="text-decoration: none; display: flex; align-items: center; gap: 8px; flex-shrink: 0; min-width: 0;"
       >
         <div
-          style="width: 32px; height: 32px; background: #0f766e; border-radius: 9px; display: flex; align-items: center; justify-content: center; color: #ffffff; font-weight: 800; font-size: 0.85rem; letter-spacing: -0.03em;"
+          style="width: 32px; height: 32px; background: #0f766e; border-radius: 9px; display: flex; align-items: center; justify-content: center; color: #ffffff; font-weight: 800; font-size: 0.85rem; letter-spacing: -0.03em; flex-shrink: 0;"
           aria-hidden="true"
         >
           FL
         </div>
-        <span style="font-size: 1.2rem; font-weight: 800; color: #0f172a; letter-spacing: -0.02em; white-space: nowrap;">
+        <span style="font-size: clamp(1rem, 4.2vw, 1.2rem); font-weight: 800; color: #0f172a; letter-spacing: -0.02em; white-space: nowrap;">
           FlashLearn
         </span>
       </a>
@@ -171,6 +171,14 @@
             style="width: 100%; background: #0f766e; color: #ffffff; border: none; font-weight: 700; font-size: 0.9rem;"
           >
             <span>Manajemen API Key</span>
+          </button>
+        {:else}
+          <button
+            onclick={() => { closeMobileMenu(); auth.loginAsDemo(); }}
+            class="fl-btn fl-btn-md"
+            style="width: 100%; background: #0f766e; color: #ffffff; border: none; font-weight: 700; font-size: 0.9rem;"
+          >
+            <span>Masuk Demo Pembelajar</span>
           </button>
         {/if}
 

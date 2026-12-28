@@ -277,14 +277,33 @@
 /* KaTeX Mathematics Styling */
 .markdown-body .katex-display {
   display: block;
-  margin: 1rem 0;
+  margin: 0.75rem 0;
   text-align: center;
   overflow-x: auto;
   overflow-y: hidden;
-  padding: 0.5rem;
+  padding: 0.5rem 0.25rem;
+  scrollbar-width: thin;
+}
+
+.markdown-body .katex-display > .katex {
+  white-space: normal;
+  line-height: 1.75;
+}
+
+.markdown-body .katex-display > .katex > .katex-html {
+  display: inline-block;
+  max-width: 100%;
 }
 
 .markdown-body .katex {
   font-size: 1.05em;
   color: #0f172a;
+}
+
+@media (max-width: 640px) {
+  .markdown-body .katex-display {
+    font-size: 0.9em;
+    padding: 0.4rem 0.15rem;
+    margin: 0.45rem 0;
+  }
 }
