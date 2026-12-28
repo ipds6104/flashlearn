@@ -86,7 +86,9 @@ export function formatInteractiveModuleToMarkdown(
     if (
       b2 &&
       (b2.physicalObject ||
-        b2.isomorphicMapping ||
+        (typeof b2.isomorphicMapping === 'string'
+          ? b2.isomorphicMapping.trim()
+          : Array.isArray(b2.isomorphicMapping) && b2.isomorphicMapping.length > 0) ||
         b2.bridgingChain?.length ||
         b2.thoughtExperimentSteps?.length ||
         b2.analogyBreakpoint?.whereItBreaks ||
@@ -94,7 +96,18 @@ export function formatInteractiveModuleToMarkdown(
     ) {
       const b2Lines: string[] = [];
       if (b2.physicalObject?.trim()) b2Lines.push(`- **Gambaran Akrab**: ${b2.physicalObject.trim()}`);
-      if (b2.isomorphicMapping?.trim()) b2Lines.push(`- **Pemetaan Mekanisme**: ${b2.isomorphicMapping.trim()}`);
+      if (typeof b2.isomorphicMapping === 'string' && b2.isomorphicMapping.trim()) {
+        b2Lines.push(`- **Pemetaan Mekanisme**: ${b2.isomorphicMapping.trim()}`);
+      } else if (Array.isArray(b2.isomorphicMapping) && b2.isomorphicMapping.length > 0) {
+        b2Lines.push('', '**Pemetaan Mekanisme**:');
+        for (const row of b2.isomorphicMapping) {
+          if (typeof row === 'string') {
+            b2Lines.push(`- ${row}`);
+          } else if (row && typeof row === 'object') {
+            b2Lines.push(`- \`${row.anchorElement}\` -> **${row.targetConcept}**: ${row.whyItMatches}`);
+          }
+        }
+      }
       for (const lab of allLabs) {
         b2Lines.push(`- **Simulasi Interaktif — ${lab.title}**: ${lab.instructionPrompt}`);
         if (lab.ahaObservation?.trim()) {

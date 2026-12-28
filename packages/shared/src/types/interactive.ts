@@ -181,6 +181,12 @@ export interface UilaStressTestBlock {
   slideEndIndex?: number;
 }
 
+export interface IsomorphicMappingRow {
+  anchorElement: string;
+  targetConcept: string;
+  whyItMatches: string;
+}
+
 export interface UilaV2BlockSet {
   groundingDecision: GroundingDecision;
   block1_anomaly: {
@@ -194,7 +200,7 @@ export interface UilaV2BlockSet {
   block2_grounding: {
     anchoringLab?: AnchoringLabSpec;
     physicalObject?: string;
-    isomorphicMapping?: string;
+    isomorphicMapping?: string | IsomorphicMappingRow[];
     thoughtExperimentSteps?: string[];
     bridgingChain?: BridgingChainStep[];
     analogyBreakpoint?: AnalogyBreakpoint;

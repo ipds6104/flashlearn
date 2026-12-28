@@ -203,4 +203,19 @@ describe('Workspace & Content Full Markdown Exporter', () => {
     expect(md).toContain('*(Jawaban Benar)*');
     expect(md).toContain('Penjumlahan dasar.');
   });
+
+  it('exports structured array isomorphicMapping without [object Object] or .trim crashes', () => {
+    const mod = createInteractiveContent('m-arr', 'Kolam Niche', 1, 1);
+    (mod.interactivePayload!.uila.block2_grounding as any).isomorphicMapping = [
+      {
+        anchorElement: 'Kapal pukat raksasa malas masuk kolam kecil',
+        targetConcept: 'Counter-Positioning & Niche',
+        whyItMatches: 'Perusahaan besar enggan melayani segmen mikro.',
+      },
+    ];
+    const md = exportContentToMarkdown(mod);
+    expect(md).toContain('**Pemetaan Mekanisme**:');
+    expect(md).toContain('`Kapal pukat raksasa malas masuk kolam kecil` -> **Counter-Positioning & Niche**');
+    expect(md).not.toContain('[object Object]');
+  });
 });

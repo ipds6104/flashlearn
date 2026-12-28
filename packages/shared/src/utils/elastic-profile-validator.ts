@@ -221,7 +221,13 @@ function collectModuleProse(payload: InteractiveModulePayload): string {
       u.block1_anomaly?.oldWay || '',
       u.block1_anomaly?.breakdownPoint || '',
       u.block2_grounding?.physicalObject || '',
-      u.block2_grounding?.isomorphicMapping || '',
+      ...(typeof u.block2_grounding?.isomorphicMapping === 'string'
+        ? [u.block2_grounding.isomorphicMapping]
+        : Array.isArray(u.block2_grounding?.isomorphicMapping)
+        ? u.block2_grounding.isomorphicMapping.flatMap((m) =>
+            typeof m === 'string' ? [m] : [m.anchorElement, m.targetConcept, m.whyItMatches]
+          )
+        : []),
       u.block2_grounding?.analogyBreakpoint?.whereItBreaks || '',
       u.block2_grounding?.analogyBreakpoint?.realMechanismInstead || '',
       ...(u.block2_grounding?.thoughtExperimentSteps || []),

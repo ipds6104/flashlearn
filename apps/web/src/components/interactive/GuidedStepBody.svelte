@@ -182,8 +182,23 @@
             Gambaran Akrab
           </div>
           <p style="margin: 0; font-size: 0.94rem; color: #134e4a; line-height: 1.55;">{uila.block2_grounding.physicalObject}</p>
-          {#if uila.block2_grounding.isomorphicMapping}
+          {#if typeof uila.block2_grounding.isomorphicMapping === 'string'}
             <p style="margin: 8px 0 0 0; font-size: 0.88rem; color: #334155; line-height: 1.55;">{uila.block2_grounding.isomorphicMapping}</p>
+          {:else if Array.isArray(uila.block2_grounding.isomorphicMapping) && uila.block2_grounding.isomorphicMapping.length > 0}
+            <div style="display: flex; flex-direction: column; gap: 8px; margin-top: 10px;">
+              {#each uila.block2_grounding.isomorphicMapping as row}
+                {#if typeof row === 'string'}
+                  <p style="margin: 0; font-size: 0.86rem; color: #334155; line-height: 1.5;">{row}</p>
+                {:else}
+                  <div style="background: #ffffff; border: 1px solid #ccfbf1; border-radius: 10px; padding: 10px 12px; font-size: 0.86rem; line-height: 1.45;">
+                    <div style="font-weight: 700; color: #0f172a; margin-bottom: 2px;">
+                      {row.anchorElement} <span style="color: #0f766e;">-&gt; {row.targetConcept}</span>
+                    </div>
+                    <div style="color: #475569;">{row.whyItMatches}</div>
+                  </div>
+                {/if}
+              {/each}
+            </div>
           {/if}
         </div>
       {/if}
